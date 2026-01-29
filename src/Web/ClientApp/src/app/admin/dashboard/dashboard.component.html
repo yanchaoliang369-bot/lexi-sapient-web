@@ -1,0 +1,77 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h2>仪表盘</h2>
+    <p class="text-muted">网站管理概览</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon pages">
+        <i class="bi bi-file-earmark-text"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value">{{ stats.pageContents }}</span>
+        <span class="stat-label">页面内容</span>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon settings">
+        <i class="bi bi-gear"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value">{{ stats.siteConfigs }}</span>
+        <span class="stat-label">网站配置</span>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon blocks">
+        <i class="bi bi-grid-3x3"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value">{{ stats.contentBlocks }}</span>
+        <span class="stat-label">内容区块</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section">
+    <h3>快捷操作</h3>
+    <div class="quick-actions">
+      <a class="action-card" [routerLink]="['/admin/pages']">
+        <i class="bi bi-plus-circle"></i>
+        <span>添加页面内容</span>
+      </a>
+      <a class="action-card" [routerLink]="['/admin/settings']">
+        <i class="bi bi-sliders"></i>
+        <span>修改网站配置</span>
+      </a>
+      <a class="action-card" [routerLink]="['/admin/blocks']">
+        <i class="bi bi-collection"></i>
+        <span>管理内容区块</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- System Info -->
+  <div class="section">
+    <h3>系统信息</h3>
+    <div class="info-card">
+      <div class="info-item">
+        <span class="info-label">网站名称</span>
+        <span class="info-value">法科智情 Lexi Sapient</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">系统版本</span>
+        <span class="info-value">1.0.0</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">运行环境</span>
+        <span class="info-value">ASP.NET Core + Angular</span>
+      </div>
+    </div>
+  </div>
+</div>

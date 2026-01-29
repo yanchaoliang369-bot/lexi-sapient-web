@@ -1,0 +1,16 @@
+<div class="floating-sidebar" [class.collapsed]="isCollapsed">
+  <button class="toggle" (click)="toggle()" aria-label="toggle sidebar">
+    <i class="bi" [ngClass]="isCollapsed ? 'bi-chevron-left' : 'bi-chevron-right'"></i>
+  </button>
+  <div class="items">
+    <a
+      class="item"
+      *ngFor="let item of config.items"
+      [href]="item.href"
+      [attr.title]="item.label"
+    >
+      <i *ngIf="item.icon" [class]="'bi ' + item.icon"></i>
+      <span>{{ item.label }}</span>
+    </a>
+  </div>
+</div>

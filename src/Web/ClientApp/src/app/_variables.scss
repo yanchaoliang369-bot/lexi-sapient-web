@@ -1,0 +1,141 @@
+// 全局设计系统变量
+// 参考数美科技网站的高级感设计
+
+// ===== 颜色系统 =====
+// 主色调 - 极简高级黑金系
+$primary: #1e3a5f;
+$primary-dark: #152a47;
+$primary-light: #2563eb;
+$primary-gradient: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+
+// 辅助色
+$accent: #2563eb;
+$accent-light: #60a5fa;
+$accent-dark: #1d4ed8;
+
+// 中性色
+$text-primary: #1e3a5f;
+$text-secondary: #374151;
+$text-muted: #6b7280;
+$text-light: #9ca3af;
+
+// 背景色
+$bg-primary: #ffffff;
+$bg-secondary: #f6f5f2;
+$bg-tertiary: #efede8;
+$bg-dark: #0f2744;
+
+// 边框色
+$border-light: #e5e7eb;
+$border-medium: #d1d5db;
+$border-dark: #9ca3af;
+
+// 状态色
+$success: #1f8a70;
+$warning: #c7782b;
+$error: #c44536;
+$info: #2f5a86;
+
+// ===== 间距系统 =====
+$spacing-xs: 0.25rem;   // 4px
+$spacing-sm: 0.5rem;    // 8px
+$spacing-md: 1rem;      // 16px
+$spacing-lg: 1.5rem;   // 24px
+$spacing-xl: 2rem;      // 32px
+$spacing-2xl: 3rem;     // 48px
+$spacing-3xl: 4rem;     // 64px
+
+// ===== 字体系统 =====
+$font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$font-family-heading: $font-family-base;
+
+// 字体大小
+$font-size-xs: 0.75rem;    // 12px
+$font-size-sm: 0.875rem;   // 14px
+$font-size-base: 1rem;     // 16px
+$font-size-lg: 1.125rem;   // 18px
+$font-size-xl: 1.25rem;    // 20px
+$font-size-2xl: 1.5rem;     // 24px
+$font-size-3xl: 1.875rem;   // 30px
+$font-size-4xl: 2.25rem;    // 36px
+$font-size-5xl: 3rem;       // 48px
+
+// 字重
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// 行高
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+
+// ===== 圆角系统 =====
+$radius-sm: 0.25rem;   // 4px
+$radius-md: 0.5rem;    // 8px
+$radius-lg: 0.75rem;   // 12px
+$radius-xl: 1rem;      // 16px
+$radius-2xl: 1.5rem;   // 24px
+$radius-full: 9999px;
+
+// ===== 阴影系统 =====
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+$shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+$shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+
+// 彩色阴影
+$shadow-primary: 0 6px 20px rgba(17, 24, 39, 0.18);
+$shadow-primary-lg: 0 16px 40px rgba(17, 24, 39, 0.2);
+
+// ===== 动画系统 =====
+// 动画时长
+$duration-fast: 0.15s;
+$duration-normal: 0.3s;
+$duration-slow: 0.5s;
+$duration-slower: 0.8s;
+
+// 缓动函数
+$ease-in: cubic-bezier(0.4, 0, 1, 1);
+$ease-out: cubic-bezier(0, 0, 0.2, 1);
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+// ===== Z-index 层级 =====
+$z-base: 1;
+$z-dropdown: 1000;
+$z-sticky: 1020;
+$z-fixed: 1030;
+$z-modal-backdrop: 1040;
+$z-modal: 1050;
+$z-popover: 1060;
+$z-tooltip: 1070;
+
+// ===== 断点系统 =====
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+// ===== 容器宽度 =====
+$container-sm: 640px;
+$container-md: 768px;
+$container-lg: 1024px;
+$container-xl: 1280px;
+$container-2xl: 1536px;
+
+// ===== 其他 =====
+// 模糊效果
+$blur-sm: 4px;
+$blur-md: 8px;
+$blur-lg: 16px;
+$blur-xl: 24px;
+
+// 透明度
+$opacity-disabled: 0.6;
+$opacity-hover: 0.8;

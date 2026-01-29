@@ -1,0 +1,52 @@
+<section class="hero-slider">
+  <div class="slides" [style.--slide-count]="hero.slides.length">
+    <div
+      class="slide"
+      *ngFor="let slide of hero.slides; let i = index"
+      [class.active]="i === activeIndex"
+      [style.transform]="'translateX(' + (i - activeIndex) * 100 + '%)'"
+    >
+      <div class="slide-bg" [ngClass]="slide.visual?.bgClass"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="text">
+          <div class="eyebrow" *ngIf="slide.eyebrow">{{ slide.eyebrow }}</div>
+          <h1>{{ slide.title }}</h1>
+          <p class="subtitle" *ngIf="slide.subtitle">{{ slide.subtitle }}</p>
+          <p class="desc" *ngIf="slide.description">{{ slide.description }}</p>
+          <div class="actions" *ngIf="slide.cta">
+            <a
+              class="btn btn-primary"
+              [href]="slide.cta.href"
+              [attr.target]="slide.cta.external ? '_blank' : null"
+              rel="noopener noreferrer"
+            >
+              {{ slide.cta.label }}
+            </a>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="visual-placeholder">{{ slide.visual?.alt || 'Visual' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="arrow prev" (click)="prev()" aria-label="previous slide">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+    <button class="arrow next" (click)="next()" aria-label="next slide">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+    <div class="dots" *ngIf="hero.showDots">
+      <button
+        class="dot"
+        *ngFor="let slide of hero.slides; let i = index"
+        [class.active]="i === activeIndex"
+        (click)="goTo(i)"
+        aria-label="go to slide"
+      ></button>
+    </div>
+  </div>
+</section>

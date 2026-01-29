@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: myweb-db
+    environment:
+      - POSTGRES_DB=myweb_db
+      - POSTGRES_USER=myweb
+      - POSTGRES_PASSWORD=myweb123!
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+    mem_limit: 900m
+    cpus: "0.6"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.6'
+          memory: 900M
+        reservations:
+          cpus: '0.2'
+          memory: 256M
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myweb -d myweb_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  web:
+    build:
+      context: .
+      dockerfile: src/Web/Dockerfile
+    container_name: myweb-app
+    ports:
+      - "80:3000"
+      - "3000:3000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:3000
+      - DOTNET_SYSTEM_GC_SERVER=1
+      - DOTNET_gcServer=1
+      - DOTNET_GCHeapHardLimit=939524096
+      - DOTNET_GCHeapHardLimitPercent=0
+      - ConnectionStrings__mywebDb=Host=db;Port=5432;Database=myweb_db;Username=myweb;Password=myweb123!;
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=myweb_db;Username=myweb;Password=myweb123!;
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+    mem_limit: 1400m
+    cpus: "1.0"
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1400M
+        reservations:
+          cpus: '0.25'
+          memory: 512M
+
+volumes:
+  pgdata:

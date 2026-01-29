@@ -1,0 +1,53 @@
+<div class="admin-layout" [class.sidebar-collapsed]="isSidebarCollapsed">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <a class="sidebar-brand" [routerLink]="['/admin']">
+        <span class="brand-icon">
+          <i class="bi bi-shield-lock"></i>
+        </span>
+        <span class="brand-text" *ngIf="!isSidebarCollapsed">管理后台</span>
+      </a>
+      <button class="sidebar-toggle" (click)="toggleSidebar()">
+        <i class="bi" [class.bi-chevron-left]="!isSidebarCollapsed" [class.bi-chevron-right]="isSidebarCollapsed"></i>
+      </button>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <ul class="nav-list">
+        <li class="nav-item" *ngFor="let item of menuItems">
+          <a class="nav-link" [routerLink]="[item.route]" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.route === '/admin'}">
+            <i [class]="'bi ' + item.icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">{{ item.label }}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a class="nav-link" [routerLink]="['/']">
+        <i class="bi bi-box-arrow-left"></i>
+        <span class="nav-text" *ngIf="!isSidebarCollapsed">返回网站</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="header-left">
+        <h1 class="page-title">管理后台</h1>
+      </div>
+      <div class="header-right">
+        <span class="admin-user">
+          <i class="bi bi-person-circle"></i>
+          管理员
+        </span>
+      </div>
+    </header>
+    
+    <div class="admin-content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

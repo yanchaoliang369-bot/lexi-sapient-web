@@ -1,0 +1,144 @@
+<div class="page-manager">
+  <div class="page-header">
+    <div class="header-left">
+      <h2>页面内容管理</h2>
+      <p class="text-muted">管理网站各页面的内容</p>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-primary" (click)="openAddModal()">
+        <i class="bi bi-plus-lg"></i>
+        添加内容
+      </button>
+    </div>
+  </div>
+
+  <!-- Filter -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label>筛选页面：</label>
+      <select [(ngModel)]="filterPage" (change)="applyFilter()">
+        <option value="">全部页面</option>
+        <option *ngFor="let page of pageOptions" [value]="page">{{ page }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading" *ngIf="isLoading">
+    <i class="bi bi-arrow-repeat spin"></i>
+    加载中...
+  </div>
+
+  <!-- Table -->
+  <div class="data-table" *ngIf="!isLoading">
+    <table>
+      <thead>
+        <tr>
+          <th>页面</th>
+          <th>区块</th>
+          <th>标题</th>
+          <th>排序</th>
+          <th>状态</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filteredContents">
+          <td><span class="badge badge-page">{{ item.pageKey }}</span></td>
+          <td><span class="badge badge-section">{{ item.sectionKey }}</span></td>
+          <td>{{ item.title || '(无标题)' }}</td>
+          <td>{{ item.sortOrder }}</td>
+          <td>
+            <span class="status" [class.active]="item.isActive" [class.inactive]="!item.isActive">
+              {{ item.isActive ? '启用' : '禁用' }}
+            </span>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn-icon" title="编辑" (click)="openEditModal(item)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn-icon" title="切换状态" (click)="toggleActive(item)">
+                <i class="bi" [class.bi-toggle-on]="item.isActive" [class.bi-toggle-off]="!item.isActive"></i>
+              </button>
+              <button class="btn-icon danger" title="删除" (click)="deleteItem(item.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="filteredContents.length === 0">
+          <td colspan="6" class="empty">暂无数据</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ isEditing ? '编辑内容' : '添加内容' }}</h3>
+        <button class="btn-close" (click)="closeModal()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>页面</label>
+            <select [(ngModel)]="currentItem.pageKey">
+              <option *ngFor="let page of pageOptions" [value]="page">{{ page }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>区块</label>
+            <select [(ngModel)]="currentItem.sectionKey">
+              <option *ngFor="let section of sectionOptions" [value]="section">{{ section }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>标题</label>
+          <input type="text" [(ngModel)]="currentItem.title" placeholder="输入标题">
+        </div>
+        <div class="form-group">
+          <label>副标题</label>
+          <input type="text" [(ngModel)]="currentItem.subtitle" placeholder="输入副标题">
+        </div>
+        <div class="form-group">
+          <label>内容</label>
+          <textarea [(ngModel)]="currentItem.content" rows="4" placeholder="输入内容（支持 HTML）"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>图标类名</label>
+            <input type="text" [(ngModel)]="currentItem.iconClass" placeholder="如 bi-shield-check">
+          </div>
+          <div class="form-group">
+            <label>排序</label>
+            <input type="number" [(ngModel)]="currentItem.sortOrder">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>图片 URL</label>
+          <input type="text" [(ngModel)]="currentItem.imageUrl" placeholder="图片地址">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>链接 URL</label>
+            <input type="text" [(ngModel)]="currentItem.linkUrl" placeholder="链接地址">
+          </div>
+          <div class="form-group">
+            <label>链接文本</label>
+            <input type="text" [(ngModel)]="currentItem.linkText" placeholder="链接显示文本">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeModal()">取消</button>
+        <button class="btn btn-primary" (click)="saveItem()">保存</button>
+      </div>
+    </div>
+  </div>
+</div>

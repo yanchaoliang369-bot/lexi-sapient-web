@@ -1,0 +1,198 @@
+<div class="advantages-page">
+  <app-page-modules *ngIf="hasModules" [modules]="modules"></app-page-modules>
+  <ng-container *ngIf="!hasModules">
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="hero-backdrop">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content reveal">
+        <div class="eyebrow">核心优势</div>
+        <h1 class="page-title">我们的优势</h1>
+        <p class="page-subtitle">
+          合规与技术双栈团队保障交付<br>
+          专业、高效、持续的合规服务体验
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal" *ngFor="let stat of stats; let i = index"
+             [style.--delay]="(i * 0.1) + 's'">
+          <span class="stat-value">{{ stat.value }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advantages Grid Section -->
+  <section class="advantages-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">四大优势</div>
+        <h2 class="section-title">为什么选择法科智情</h2>
+        <p class="section-subtitle">我们以专业、高效、持续的服务，助力企业合规落地</p>
+      </div>
+      <div class="advantages-grid">
+        <div class="advantage-card reveal" *ngFor="let advantage of advantages; let i = index"
+             [style.--delay]="(i * 0.1) + 's'">
+          <div class="advantage-icon">
+            <i [class]="'bi ' + advantage.icon"></i>
+          </div>
+          <h3 class="advantage-title">{{ advantage.title }}</h3>
+          <p class="advantage-description">{{ advantage.description }}</p>
+          <ul class="advantage-details">
+            <li *ngFor="let detail of advantage.details">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>{{ detail }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">专业团队</div>
+        <h2 class="section-title">多学科协作的专家团队</h2>
+        <p class="section-subtitle">法律、技术、数据安全专家联合交付，确保合规方案的专业性与可落地性</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal" *ngFor="let member of teamMembers; let i = index"
+             [style.--delay]="(i * 0.1) + 's'">
+          <div class="team-icon">
+            <i [class]="'bi ' + member.icon"></i>
+          </div>
+          <h3 class="team-role">{{ member.role }}</h3>
+          <p class="team-description">{{ member.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section class="certifications-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">资质认证</div>
+        <h2 class="section-title">专业资质与认证</h2>
+        <p class="section-subtitle">权威认证保障服务品质</p>
+      </div>
+      <div class="certifications-grid reveal">
+        <div class="certification-item" *ngFor="let cert of certifications">
+          <i class="bi bi-patch-check-fill"></i>
+          <span>{{ cert }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="why-section">
+    <div class="container">
+      <div class="why-content">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="why-text reveal">
+              <div class="eyebrow">服务承诺</div>
+              <h2 class="section-title">我们的服务承诺</h2>
+              <div class="promise-list">
+                <div class="promise-item">
+                  <div class="promise-icon">
+                    <i class="bi bi-shield-check"></i>
+                  </div>
+                  <div class="promise-content">
+                    <h4>专业保障</h4>
+                    <p>资深团队提供专业合规建议，确保方案的合法性与可行性</p>
+                  </div>
+                </div>
+                <div class="promise-item">
+                  <div class="promise-icon">
+                    <i class="bi bi-clock-history"></i>
+                  </div>
+                  <div class="promise-content">
+                    <h4>高效响应</h4>
+                    <p>7×24小时响应支持，快速解决合规问题与疑虑</p>
+                  </div>
+                </div>
+                <div class="promise-item">
+                  <div class="promise-icon">
+                    <i class="bi bi-arrow-repeat"></i>
+                  </div>
+                  <div class="promise-content">
+                    <h4>持续服务</h4>
+                    <p>备案完成后持续提供合规运营支持与政策动态跟踪</p>
+                  </div>
+                </div>
+                <div class="promise-item">
+                  <div class="promise-icon">
+                    <i class="bi bi-lock"></i>
+                  </div>
+                  <div class="promise-content">
+                    <h4>信息保密</h4>
+                    <p>严格的信息保密机制，保护客户商业秘密与敏感数据</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="why-visual reveal" style="--delay: 0.2s;">
+              <div class="visual-card">
+                <div class="visual-header">
+                  <i class="bi bi-graph-up-arrow"></i>
+                  <span>服务成效</span>
+                </div>
+                <div class="visual-stats">
+                  <div class="visual-stat">
+                    <span class="value">98%</span>
+                    <span class="label">客户满意度</span>
+                  </div>
+                  <div class="visual-stat">
+                    <span class="value">100%</span>
+                    <span class="label">信息保密率</span>
+                  </div>
+                  <div class="visual-stat">
+                    <span class="value">< 2h</span>
+                    <span class="label">平均响应时间</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>体验专业的合规服务</h2>
+        <p>与法科智情一起推进合规落地，让创新更有韧性</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" [routerLink]="['/contact']">
+            <i class="bi bi-calendar-check"></i>
+            预约咨询
+          </a>
+          <a class="btn btn-outline btn-lg" [routerLink]="['/services']">
+            <i class="bi bi-grid"></i>
+            查看服务
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </ng-container>
+</div>

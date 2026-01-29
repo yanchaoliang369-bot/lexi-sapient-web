@@ -1,0 +1,734 @@
+<div class="admin-dashboard">
+  <!-- Header -->
+  <div class="admin-header">
+    <div class="container-fluid">
+      <div class="header-content">
+        <div class="header-title">
+          <h1>管理后台</h1>
+          <p>法科智情网站内容管理系统</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-body">
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-2 col-md-3">
+          <div class="admin-sidebar">
+            <nav class="sidebar-nav">
+              <a class="nav-item" [class.active]="activeTab === 'dashboard'" (click)="setActiveTab('dashboard')">
+                <i class="bi bi-speedometer2"></i>
+                <span>仪表盘</span>
+              </a>
+              <a class="nav-item" [class.active]="activeTab === 'siteConfig'" (click)="setActiveTab('siteConfig')">
+                <i class="bi bi-gear"></i>
+                <span>网站配置</span>
+              </a>
+              <a class="nav-item" [class.active]="activeTab === 'pageContent'" (click)="setActiveTab('pageContent')">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>页面内容</span>
+              </a>
+              <a class="nav-item" [class.active]="activeTab === 'contentBlock'" (click)="setActiveTab('contentBlock')">
+                <i class="bi bi-grid-3x3"></i>
+                <span>内容区块</span>
+              </a>
+              <a class="nav-item" [class.active]="activeTab === 'pageModule'" (click)="setActiveTab('pageModule')">
+                <i class="bi bi-layout-text-window"></i>
+                <span>页面模块</span>
+              </a>
+              <a class="nav-item" [class.active]="activeTab === 'media'" (click)="setActiveTab('media')">
+                <i class="bi bi-images"></i>
+                <span>素材库</span>
+              </a>
+              <a class="nav-item" [class.active]="activeTab === 'chat'" (click)="setActiveTab('chat')">
+                <i class="bi bi-chat-dots"></i>
+                <span>客服对话</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9">
+          <div class="admin-content">
+            <!-- Dashboard Tab -->
+            <div class="content-section" *ngIf="activeTab === 'dashboard'">
+              <div class="section-header">
+                <h2>仪表盘</h2>
+                <p>网站内容管理概览</p>
+              </div>
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="bi bi-gear"></i>
+                  </div>
+                  <div class="stat-info">
+                    <span class="stat-value">{{ stats.totalConfigs }}</span>
+                    <span class="stat-label">网站配置</span>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="bi bi-file-earmark-text"></i>
+                  </div>
+                  <div class="stat-info">
+                    <span class="stat-value">{{ stats.totalPages }}</span>
+                    <span class="stat-label">页面内容</span>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="bi bi-grid-3x3"></i>
+                  </div>
+                  <div class="stat-info">
+                    <span class="stat-value">{{ stats.totalBlocks }}</span>
+                    <span class="stat-label">内容区块</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quick-actions">
+                <h3>快捷操作</h3>
+                <div class="action-buttons">
+                  <button class="action-btn" (click)="setActiveTab('siteConfig'); openCreateForm('siteConfig')">
+                    <i class="bi bi-plus-circle"></i>
+                    添加网站配置
+                  </button>
+                  <button class="action-btn" (click)="setActiveTab('pageContent'); openCreateForm('pageContent')">
+                    <i class="bi bi-plus-circle"></i>
+                    添加页面内容
+                  </button>
+                  <button class="action-btn" (click)="setActiveTab('contentBlock'); openCreateForm('contentBlock')">
+                    <i class="bi bi-plus-circle"></i>
+                    添加内容区块
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Site Config Tab -->
+            <div class="content-section" *ngIf="activeTab === 'siteConfig'">
+              <div class="section-header">
+                <div>
+                  <h2>网站配置</h2>
+                  <p>管理网站的基本配置信息</p>
+                </div>
+                <button class="btn-primary" (click)="openCreateForm('siteConfig')">
+                  <i class="bi bi-plus"></i>
+                  添加配置
+                </button>
+              </div>
+              
+              <div class="data-table" *ngIf="!loading.siteConfigs">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>键名</th>
+                      <th>值</th>
+                      <th>分类</th>
+                      <th>描述</th>
+                      <th>状态</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let config of siteConfigs">
+                      <td><code>{{ config.key }}</code></td>
+                      <td class="value-cell">{{ config.value }}</td>
+                      <td><span class="badge">{{ config.category }}</span></td>
+                      <td>{{ config.description || '-' }}</td>
+                      <td>
+                        <span class="status" [class.active]="config.isActive">
+                          {{ config.isActive ? '启用' : '禁用' }}
+                        </span>
+                      </td>
+                      <td class="actions">
+                        <button class="btn-icon" (click)="openEditForm('siteConfig', config)" title="编辑">
+                          <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn-icon danger" (click)="deleteSiteConfig(config.id)" title="删除">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr *ngIf="siteConfigs.length === 0">
+                      <td colspan="6" class="empty-state">暂无数据</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="loading" *ngIf="loading.siteConfigs">
+                <i class="bi bi-arrow-repeat spin"></i>
+                加载中...
+              </div>
+            </div>
+
+            <!-- Page Content Tab -->
+            <div class="content-section" *ngIf="activeTab === 'pageContent'">
+              <div class="section-header">
+                <div>
+                  <h2>页面内容</h2>
+                  <p>管理网站各页面的内容</p>
+                </div>
+                <button class="btn-primary" (click)="openCreateForm('pageContent')">
+                  <i class="bi bi-plus"></i>
+                  添加内容
+                </button>
+              </div>
+              
+              <div class="data-table" *ngIf="!loading.pageContents">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>页面</th>
+                      <th>区块</th>
+                      <th>标题</th>
+                      <th>排序</th>
+                      <th>状态</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let content of pageContents">
+                      <td><code>{{ content.pageKey }}</code></td>
+                      <td><code>{{ content.sectionKey }}</code></td>
+                      <td>{{ content.title || '-' }}</td>
+                      <td>{{ content.sortOrder }}</td>
+                      <td>
+                        <span class="status" [class.active]="content.isActive">
+                          {{ content.isActive ? '启用' : '禁用' }}
+                        </span>
+                      </td>
+                      <td class="actions">
+                        <button class="btn-icon" (click)="openEditForm('pageContent', content)" title="编辑">
+                          <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn-icon danger" (click)="deletePageContent(content.id)" title="删除">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr *ngIf="pageContents.length === 0">
+                      <td colspan="6" class="empty-state">暂无数据</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="loading" *ngIf="loading.pageContents">
+                <i class="bi bi-arrow-repeat spin"></i>
+                加载中...
+              </div>
+            </div>
+
+            <!-- Content Block Tab -->
+            <div class="content-section" *ngIf="activeTab === 'contentBlock'">
+              <div class="section-header">
+                <div>
+                  <h2>内容区块</h2>
+                  <p>管理可重用的内容区块</p>
+                </div>
+                <button class="btn-primary" (click)="openCreateForm('contentBlock')">
+                  <i class="bi bi-plus"></i>
+                  添加区块
+                </button>
+              </div>
+              
+              <div class="data-table" *ngIf="!loading.contentBlocks">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>标识</th>
+                      <th>名称</th>
+                      <th>类型</th>
+                      <th>标题</th>
+                      <th>排序</th>
+                      <th>状态</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let block of contentBlocks">
+                      <td><code>{{ block.blockKey }}</code></td>
+                      <td>{{ block.name }}</td>
+                      <td><span class="badge">{{ getBlockTypeLabel(block.blockType) }}</span></td>
+                      <td>{{ block.title || '-' }}</td>
+                      <td>{{ block.sortOrder }}</td>
+                      <td>
+                        <span class="status" [class.active]="block.isActive">
+                          {{ block.isActive ? '启用' : '禁用' }}
+                        </span>
+                      </td>
+                      <td class="actions">
+                        <button class="btn-icon" (click)="openEditForm('contentBlock', block)" title="编辑">
+                          <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn-icon danger" (click)="deleteContentBlock(block.id)" title="删除">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr *ngIf="contentBlocks.length === 0">
+                      <td colspan="7" class="empty-state">暂无数据</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="loading" *ngIf="loading.contentBlocks">
+                <i class="bi bi-arrow-repeat spin"></i>
+                加载中...
+              </div>
+            </div>
+
+            <!-- Page Module Tab -->
+            <div class="content-section" *ngIf="activeTab === 'pageModule'">
+              <div class="section-header">
+                <div>
+                  <h2>页面模块</h2>
+                  <p>细分到页面模块的结构化管理</p>
+                </div>
+                <div class="header-actions">
+                  <select [(ngModel)]="pageModuleFilter">
+                    <option value="all">全部页面</option>
+                    <option value="home">首页</option>
+                    <option value="about">关于我们</option>
+                    <option value="services">服务项目</option>
+                    <option value="advantages">我们的优势</option>
+                    <option value="whitepaper">白皮书</option>
+                    <option value="contact">联系我们</option>
+                  </select>
+                  <button class="btn-primary" (click)="openCreateForm('pageModule')">
+                    <i class="bi bi-plus"></i>
+                    添加模块
+                  </button>
+                </div>
+              </div>
+
+              <div class="data-table" *ngIf="!loading.pageModules">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>页面</th>
+                      <th>模块标识</th>
+                      <th>类型</th>
+                      <th>标题</th>
+                      <th>排序</th>
+                      <th>状态</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let module of getFilteredPageModules()">
+                      <td><code>{{ module.pageKey }}</code></td>
+                      <td>{{ module.moduleKey }}</td>
+                      <td><span class="badge">{{ module.moduleType }}</span></td>
+                      <td>{{ module.title || '-' }}</td>
+                      <td>{{ module.sortOrder }}</td>
+                      <td>
+                        <span class="status" [class.active]="module.isActive">
+                          {{ module.isActive ? '启用' : '禁用' }}
+                        </span>
+                      </td>
+                      <td class="actions">
+                        <button class="btn-icon" (click)="openEditForm('pageModule', module)" title="编辑">
+                          <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn-icon danger" (click)="deletePageModule(module.id)" title="删除">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr *ngIf="getFilteredPageModules().length === 0">
+                      <td colspan="7" class="empty-state">暂无数据</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="loading" *ngIf="loading.pageModules">
+                <i class="bi bi-arrow-repeat spin"></i>
+                加载中...
+              </div>
+            </div>
+
+            <!-- Media Library Tab -->
+            <div class="content-section" *ngIf="activeTab === 'media'">
+              <div class="section-header">
+                <div>
+                  <h2>素材库</h2>
+                  <p>上传与管理图片素材</p>
+                </div>
+                <label class="btn-primary">
+                  <i class="bi bi-upload"></i>
+                  上传素材
+                  <input type="file" (change)="uploadMedia($event)" hidden />
+                </label>
+              </div>
+
+              <div class="media-grid">
+                <div class="media-card" *ngFor="let item of mediaItems">
+                  <div class="media-preview" (click)="selectMedia(item.url)" [class.selected]="selectedMediaUrl === item.url">
+                    <img [src]="item.url" [alt]="item.fileName" />
+                  </div>
+                  <div class="media-meta">
+                    <span class="name">{{ item.fileName }}</span>
+                    <span class="size">{{ item.size | number }} bytes</span>
+                  </div>
+                  <button class="btn-icon danger" (click)="deleteMedia(item)" title="删除">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+                <div class="empty-state" *ngIf="mediaItems.length === 0 && !loading.media">
+                  暂无素材
+                </div>
+              </div>
+              <div class="loading" *ngIf="loading.media || loading.mediaUpload">
+                <i class="bi bi-arrow-repeat spin"></i>
+                处理中...
+              </div>
+            </div>
+
+            <!-- Chat Inbox Tab -->
+            <div class="content-section" *ngIf="activeTab === 'chat'">
+              <div class="section-header">
+                <h2>客服对话</h2>
+                <p>查看客户咨询记录并进行回复</p>
+              </div>
+              <div class="chat-inbox">
+                <div class="chat-list">
+                  <div class="list-header">
+                    <span>会话列表</span>
+                    <button class="btn btn-outline-secondary btn-sm" (click)="loadChatConversations()" [disabled]="loading.chatConversations">
+                      刷新
+                    </button>
+                  </div>
+                  <div class="list-body" *ngIf="!loading.chatConversations; else chatLoading">
+                    <div class="chat-item" *ngFor="let conversation of chatConversations"
+                         [class.active]="selectedConversation?.sessionId === conversation.sessionId"
+                         (click)="selectConversation(conversation)">
+                      <div class="chat-meta">
+                        <div class="chat-title">会话 {{ conversation.sessionId | slice:0:8 }}</div>
+                        <div class="chat-time">{{ conversation.lastMessageAt | date:'short' }}</div>
+                      </div>
+                      <div class="chat-preview">{{ conversation.lastMessage }}</div>
+                      <div class="chat-tags">
+                        <span class="tag">{{ conversation.messageCount }} 条</span>
+                        <span class="tag unread" *ngIf="conversation.unreadCount > 0">未读 {{ conversation.unreadCount }}</span>
+                      </div>
+                    </div>
+                    <div class="empty-state" *ngIf="chatConversations.length === 0">
+                      暂无会话记录
+                    </div>
+                  </div>
+                  <ng-template #chatLoading>
+                    <div class="loading-state">加载中...</div>
+                  </ng-template>
+                </div>
+                <div class="chat-thread">
+                  <ng-container *ngIf="selectedConversation; else emptyConversation">
+                    <div class="thread-header">
+                      <div>
+                        <div class="thread-title">会话 {{ selectedConversation.sessionId }}</div>
+                        <div class="thread-subtitle">共 {{ selectedConversation.messageCount }} 条消息</div>
+                      </div>
+                      <button class="btn btn-outline-secondary btn-sm" (click)="loadChatMessages(selectedConversation.sessionId)" [disabled]="loading.chatMessages">
+                        刷新消息
+                      </button>
+                    </div>
+                    <div class="thread-body" *ngIf="!loading.chatMessages; else threadLoading">
+                      <div class="message-item" *ngFor="let message of chatMessages">
+                        <div class="message-meta">
+                          <span class="sender" [class.admin]="message.senderType === 'Admin'">
+                            {{ message.senderType === 'User' ? '访客' : (message.senderType === 'Bot' ? '机器人' : '客服') }}
+                          </span>
+                          <span class="time">{{ message.created | date:'short' }}</span>
+                        </div>
+                        <div class="message-bubble" [class.admin]="message.senderType === 'Admin'">
+                          {{ message.message }}
+                        </div>
+                      </div>
+                      <div class="empty-state" *ngIf="chatMessages.length === 0">
+                        暂无消息
+                      </div>
+                    </div>
+                    <ng-template #threadLoading>
+                      <div class="loading-state">加载中...</div>
+                    </ng-template>
+                    <div class="thread-reply">
+                      <textarea class="form-control" rows="3" placeholder="输入回复内容" [(ngModel)]="chatReplyMessage"></textarea>
+                      <button class="btn btn-primary" (click)="sendAdminReply()" [disabled]="loading.chatSend">
+                        发送回复
+                      </button>
+                    </div>
+                  </ng-container>
+                  <ng-template #emptyConversation>
+                    <div class="empty-state">请选择左侧会话查看详情</div>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Modal -->
+  <div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingItem ? '编辑' : '添加' }}{{ currentFormType === 'siteConfig' ? '网站配置' : currentFormType === 'pageContent' ? '页面内容' : currentFormType === 'contentBlock' ? '内容区块' : '页面模块' }}</h3>
+        <button class="btn-close" (click)="closeForm()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      
+      <!-- Site Config Form -->
+      <form *ngIf="currentFormType === 'siteConfig'" [formGroup]="siteConfigForm" (ngSubmit)="saveSiteConfig()">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>键名 *</label>
+            <input type="text" formControlName="key" placeholder="如: site_name">
+          </div>
+          <div class="form-group">
+            <label>值 *</label>
+            <input type="text" formControlName="value" placeholder="配置值">
+          </div>
+          <div class="form-group">
+            <label>分类</label>
+            <select formControlName="category">
+              <option value="General">通用</option>
+              <option value="Contact">联系方式</option>
+              <option value="Social">社交媒体</option>
+              <option value="SEO">SEO</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>描述</label>
+            <textarea formControlName="description" placeholder="配置描述"></textarea>
+          </div>
+          <div class="form-group checkbox">
+            <label>
+              <input type="checkbox" formControlName="isActive">
+              启用
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closeForm()">取消</button>
+          <button type="submit" class="btn-primary" [disabled]="siteConfigForm.invalid">保存</button>
+        </div>
+      </form>
+
+      <!-- Page Content Form -->
+      <form *ngIf="currentFormType === 'pageContent'" [formGroup]="pageContentForm" (ngSubmit)="savePageContent()">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>页面标识 *</label>
+              <input type="text" formControlName="pageKey" placeholder="如: home, services">
+            </div>
+            <div class="form-group">
+              <label>区块标识 *</label>
+              <input type="text" formControlName="sectionKey" placeholder="如: hero, about">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>标题</label>
+            <input type="text" formControlName="title" placeholder="内容标题">
+          </div>
+          <div class="form-group">
+            <label>副标题</label>
+            <input type="text" formControlName="subtitle" placeholder="内容副标题">
+          </div>
+          <div class="form-group">
+            <label>内容</label>
+            <textarea formControlName="content" rows="4" placeholder="内容正文（支持HTML）"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>图标类名</label>
+              <input type="text" formControlName="iconClass" placeholder="如: bi-shield-check">
+            </div>
+            <div class="form-group">
+              <label>图片URL</label>
+              <input type="text" formControlName="imageUrl" placeholder="图片地址">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>链接URL</label>
+              <input type="text" formControlName="linkUrl" placeholder="链接地址">
+            </div>
+            <div class="form-group">
+              <label>链接文本</label>
+              <input type="text" formControlName="linkText" placeholder="链接显示文本">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>排序</label>
+              <input type="number" formControlName="sortOrder">
+            </div>
+            <div class="form-group checkbox">
+              <label>
+                <input type="checkbox" formControlName="isActive">
+                启用
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closeForm()">取消</button>
+          <button type="submit" class="btn-primary" [disabled]="pageContentForm.invalid">保存</button>
+        </div>
+      </form>
+
+      <!-- Content Block Form -->
+      <form *ngIf="currentFormType === 'contentBlock'" [formGroup]="contentBlockForm" (ngSubmit)="saveContentBlock()">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>区块标识 *</label>
+              <input type="text" formControlName="blockKey" placeholder="唯一标识符">
+            </div>
+            <div class="form-group">
+              <label>名称 *</label>
+              <input type="text" formControlName="name" placeholder="区块名称">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>区块类型 *</label>
+            <select formControlName="blockType">
+              <option value="Service">服务</option>
+              <option value="Advantage">优势</option>
+              <option value="Solution">解决方案</option>
+              <option value="Industry">行业</option>
+              <option value="Process">流程</option>
+              <option value="Metric">指标</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>标题</label>
+            <input type="text" formControlName="title" placeholder="区块标题">
+          </div>
+          <div class="form-group">
+            <label>描述</label>
+            <textarea formControlName="description" rows="3" placeholder="区块描述"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>图标类名</label>
+              <input type="text" formControlName="iconClass" placeholder="如: bi-shield-check">
+            </div>
+            <div class="form-group">
+              <label>图片URL</label>
+              <input type="text" formControlName="imageUrl" placeholder="图片地址">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>标签（JSON数组）</label>
+            <input type="text" formControlName="tags" placeholder='["标签1", "标签2"]'>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>排序</label>
+              <input type="number" formControlName="sortOrder">
+            </div>
+            <div class="form-group checkbox">
+              <label>
+                <input type="checkbox" formControlName="isActive">
+                启用
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closeForm()">取消</button>
+          <button type="submit" class="btn-primary" [disabled]="contentBlockForm.invalid">保存</button>
+        </div>
+      </form>
+
+      <!-- Page Module Form -->
+      <form *ngIf="currentFormType === 'pageModule'" [formGroup]="pageModuleForm" (ngSubmit)="savePageModule()">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>页面 *</label>
+              <select formControlName="pageKey">
+                <option value="home">首页</option>
+                <option value="about">关于我们</option>
+                <option value="services">服务项目</option>
+                <option value="advantages">我们的优势</option>
+                <option value="whitepaper">白皮书</option>
+                <option value="contact">联系我们</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>模块标识 *</label>
+              <input type="text" formControlName="moduleKey" placeholder="如: hero, team, metrics">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>模块类型 *</label>
+              <select formControlName="moduleType">
+                <option value="hero">Hero</option>
+                <option value="text">文本</option>
+                <option value="list">列表</option>
+                <option value="metrics">指标</option>
+                <option value="cards">卡片组</option>
+                <option value="image">图片</option>
+                <option value="cta">CTA</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>排序</label>
+              <input type="number" formControlName="sortOrder">
+            </div>
+          </div>
+          <div class="form-group" *ngIf="pageModuleForm.get('pageKey')?.value === 'whitepaper'">
+            <label>白皮书章节模板</label>
+            <select (change)="applyWhitepaperPreset($any($event.target).value)">
+              <option value="">请选择章节</option>
+              <option *ngFor="let preset of whitepaperPresets" [value]="preset.key">
+                {{ preset.label }}
+              </option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>标题</label>
+            <input type="text" formControlName="title">
+          </div>
+          <div class="form-group">
+            <label>副标题</label>
+            <input type="text" formControlName="subtitle">
+          </div>
+          <div class="form-group">
+            <label>正文</label>
+            <textarea formControlName="body" rows="4"></textarea>
+          </div>
+          <div class="form-group">
+            <label>列表/指标（JSON数组）</label>
+            <textarea formControlName="itemsJson" rows="3" placeholder='["要点1","要点2"]'></textarea>
+          </div>
+          <div class="form-group">
+            <label>图片URL</label>
+            <input type="text" formControlName="mediaUrl" placeholder="从素材库选择或填写链接">
+            <small *ngIf="selectedMediaUrl">已选素材: {{ selectedMediaUrl }}</small>
+          </div>
+          <div class="form-group checkbox">
+            <label>
+              <input type="checkbox" formControlName="isActive">
+              启用
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closeForm()">取消</button>
+          <button type="submit" class="btn-primary" [disabled]="pageModuleForm.invalid">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

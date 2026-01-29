@@ -1,0 +1,170 @@
+<div class="whitepaper-page">
+  <app-page-modules *ngIf="hasModules" [modules]="modules"></app-page-modules>
+  <ng-container *ngIf="!hasModules">
+  <!-- Hero -->
+  <section class="page-hero">
+    <div class="hero-backdrop">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content reveal">
+        <div class="eyebrow">备案知识/白皮书</div>
+        <h1 class="page-title">大模型备案高端服务手册</h1>
+        <p class="page-subtitle">
+          为卓越模型与创新应用赋予可信“身份证”<br>
+          合规智库 · 科技赋能
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foundation Models -->
+  <section class="definition-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">基础概念</div>
+        <h2 class="section-title">什么是大模型（Foundation Models）</h2>
+        <p class="section-subtitle">
+          超参数规模的通用型模型，通过海量数据预训练掌握知识与语言规律。
+        </p>
+      </div>
+      <div class="definition-grid">
+        <div class="definition-card reveal">
+          <h3>核心定义</h3>
+          <p>具备跨任务通用能力的模型，参数规模达到数十亿甚至万亿级。</p>
+        </div>
+        <div class="definition-card reveal">
+          <h3>关键特性</h3>
+          <ul>
+            <li *ngFor="let item of keyFeatures">{{ item }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modes -->
+  <section class="modes-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">应用模式</div>
+        <h2 class="section-title">企业应用大模型的三种主流模式</h2>
+      </div>
+      <div class="modes-grid">
+        <div class="mode-card reveal" *ngFor="let mode of modelModes; let i = index"
+             [style.--delay]="(i * 0.08) + 's'">
+          <h3>{{ mode.title }}</h3>
+          <p>{{ mode.description }}</p>
+          <span class="mode-fit">{{ mode.fit }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Background -->
+  <section class="background-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">备案背景</div>
+        <h2 class="section-title">国家战略与安全规范的必然选择</h2>
+        <p class="section-subtitle">
+          备案制度是生成式人工智能领域分类分级监管的重要抓手，也是合法合规服务的前提。
+        </p>
+      </div>
+      <div class="background-grid">
+        <div class="background-card reveal">
+          <h3>权威定义</h3>
+          <p>具备舆论属性或社会动员能力的生成式 AI 服务提供者需完成备案审查。</p>
+        </div>
+        <div class="background-card reveal">
+          <h3>主要法律依据</h3>
+          <p>《生成式人工智能服务管理暂行办法》等法律法规。</p>
+        </div>
+        <div class="background-card reveal">
+          <h3>合规后果</h3>
+          <p>未备案不得向公众提供生成式人工智能服务。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">备案流程</div>
+        <h2 class="section-title">大模型上线备案全流程</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-card reveal" *ngFor="let step of processSteps; let i = index"
+             [style.--delay]="(i * 0.08) + 's'">
+          <span class="step">{{ step.step }}</span>
+          <h4>{{ step.title }}</h4>
+          <p>{{ step.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance Elements -->
+  <section class="elements-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">合规要素</div>
+        <h2 class="section-title">六大核心合规要素</h2>
+      </div>
+      <div class="elements-grid">
+        <div class="element-card reveal" *ngFor="let item of complianceElements; let i = index"
+             [style.--delay]="(i * 0.06) + 's'">
+          {{ item }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Materials -->
+  <section class="materials-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">资料清单</div>
+        <h2 class="section-title">备案核心资料</h2>
+      </div>
+      <div class="materials-grid">
+        <div class="material-card reveal" *ngFor="let item of materialChecklist; let i = index"
+             [style.--delay]="(i * 0.06) + 's'">
+          <span>{{ i + 1 }}</span>
+          <p>{{ item }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safety Metrics -->
+  <section class="metrics-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">安全评估</div>
+        <h2 class="section-title">核心量化指标</h2>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card reveal" *ngFor="let metric of safetyMetrics; let i = index"
+             [style.--delay]="(i * 0.06) + 's'">
+          {{ metric }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="whitepaper-cta">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>高质量交付 · 高效率推进 · 高远见布局</h2>
+        <p>与法科智情共同探索可信未来，让合规成为企业腾飞的坚实羽翼。</p>
+        <a class="btn btn-primary btn-lg" routerLink="/contact">联系我们</a>
+      </div>
+    </div>
+  </section>
+  </ng-container>
+</div>

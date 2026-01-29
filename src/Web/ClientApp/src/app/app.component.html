@@ -1,0 +1,8 @@
+<body>
+  <app-nav-menu *ngIf="!isAdminRoute"></app-nav-menu>
+  <main style="padding-top: 0;">
+    <router-outlet></router-outlet>
+  </main>
+  <!-- Side actions removed for premium layout -->
+  <app-chat-widget></app-chat-widget>
+</body>

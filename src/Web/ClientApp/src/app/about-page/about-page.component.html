@@ -1,0 +1,182 @@
+<div class="about-page">
+  <app-page-modules *ngIf="hasModules" [modules]="modules"></app-page-modules>
+  <ng-container *ngIf="!hasModules">
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="hero-backdrop">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content reveal">
+        <div class="eyebrow">关于我们</div>
+        <h1 class="page-title">法科智情 Lexi Sapient</h1>
+        <p class="page-subtitle">
+          专注于生成式人工智能模型备案与深度科技合规的专家型智库<br>
+          用专业合规能力为企业创新护航
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="story-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="story-content reveal">
+            <div class="eyebrow">我们的定位</div>
+            <h2 class="section-title">合规、技术、业务的闭环协作</h2>
+            <p class="section-text">
+              Lexi Sapient 的命名源自古典拉丁语的深邃构建——“Lexi”象征法律的严谨尺度与规范，
+              “Sapient”寓意人类的终极智慧与觉知。在 AI 领域，Sapient 指具备与人类同等智慧水平的 AI。
+            </p>
+            <p class="section-text">
+              我们致力于打通合规、技术与业务之间的关键断点，帮助企业以专业的方法论与流程体系
+              高效完成备案任务，并为持续合规运营提供长期支持。
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="story-panel reveal">
+            <div class="panel-title">服务优势</div>
+            <ul>
+              <li>覆盖备案全生命周期的交付模型</li>
+              <li>监管沟通与材料迭代的经验沉淀</li>
+              <li>可复用的合规模板与数据治理体系</li>
+              <li>合规运营与版本迭代持续陪伴</li>
+            </ul>
+            <div class="panel-footer">合规，让创新更有韧性</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expert Team Section -->
+  <section class="team-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">专家团队</div>
+        <h2 class="section-title">技术与法律的双重护航</h2>
+        <p class="section-subtitle">
+          汇聚国内外顶尖博士后、博士与教授，构建深度理解算法与人工智能合规的专业团队。
+        </p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal" style="--delay: 0.05s;">
+          <h3>顶尖学术背景</h3>
+          <p>深谙算法模型技术原理，确保专业深度。</p>
+        </div>
+        <div class="team-card reveal" style="--delay: 0.1s;">
+          <h3>跨界融合能力</h3>
+          <p>打通算法技术与法律政策合规最后一公里。</p>
+        </div>
+        <div class="team-card reveal" style="--delay: 0.15s;">
+          <h3>治理能力布局</h3>
+          <p>帮助企业构建可持续的生成式 AI 治理体系。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance Context Section -->
+  <section class="context-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">备案背景</div>
+        <h2 class="section-title">国家战略与安全规范的必然选择</h2>
+        <p class="section-subtitle">
+          备案制度是国家对生成式人工智能领域实施分类分级监管的重要抓手，
+          也是企业合法合规开展服务的前提条件。
+        </p>
+      </div>
+      <div class="context-grid">
+        <div class="context-card reveal" style="--delay: 0.05s;">
+          <h4>权威定义</h4>
+          <p>具备舆论属性或社会动员能力的生成式 AI 服务提供者，需要完成备案审查。</p>
+        </div>
+        <div class="context-card reveal" style="--delay: 0.1s;">
+          <h4>合规后果</h4>
+          <p>未进行备案的，不得向公众提供生成式人工智能服务。</p>
+        </div>
+        <div class="context-card reveal" style="--delay: 0.15s;">
+          <h4>法律依据</h4>
+          <p>《生成式人工智能服务管理暂行办法》等法规要求。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="values-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">核心价值</div>
+        <h2 class="section-title">我们坚持的服务理念</h2>
+        <p class="section-subtitle">以清晰的方法论与专业交付，为企业建立合规底座</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal" *ngFor="let value of values; let i = index"
+             [style.--delay]="(i * 0.1) + 's'">
+          <div class="value-icon">
+            <i [class]="'bi ' + value.icon"></i>
+          </div>
+          <h3>{{ value.title }}</h3>
+          <p>{{ value.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Focus Areas Section -->
+  <section class="focus-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">服务范围</div>
+        <h2 class="section-title">聚焦备案关键问题</h2>
+        <p class="section-subtitle">从诊断到交付，覆盖备案重点环节</p>
+      </div>
+      <div class="focus-grid">
+        <div class="focus-item reveal" *ngFor="let item of focusAreas; let i = index"
+             [style.--delay]="(i * 0.08) + 's'">
+          <i class="bi bi-check2-circle"></i>
+          <span>{{ item }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method Section -->
+  <section class="method-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">方法论</div>
+        <h2 class="section-title">标准化交付路径</h2>
+        <p class="section-subtitle">项目制推进，明确节点，保障交付质量</p>
+      </div>
+      <div class="method-grid">
+        <div class="method-card reveal" *ngFor="let item of milestones; let i = index"
+             [style.--delay]="(i * 0.1) + 's'">
+          <span class="step-index">{{ i + 1 }}</span>
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="about-cta">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>与法科智情一起推进合规落地</h2>
+        <p>欢迎咨询备案流程、服务方案与合作模式，我们将为您提供专业支持。</p>
+        <a class="btn btn-primary btn-lg" [routerLink]="['/contact']">
+          预约咨询
+        </a>
+      </div>
+    </div>
+  </section>
+  </ng-container>
+</div>

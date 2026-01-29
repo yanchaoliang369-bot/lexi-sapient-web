@@ -1,0 +1,214 @@
+<div class="contact-page">
+  <app-page-modules *ngIf="hasModules" [modules]="modules"></app-page-modules>
+  <!-- Hero Section -->
+  <section class="contact-hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">联系我们</div>
+        <h1>预约咨询，开启合规之旅</h1>
+        <p class="hero-subtitle">
+          填写以下信息，我们的专业顾问将在24小时内与您取得联系，
+          为您提供个性化的生成式 AI 备案与合规咨询服务。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="contact-main">
+    <div class="container">
+      <div class="row g-5">
+        <!-- Contact Form -->
+        <div class="col-lg-7">
+          <div class="form-card">
+            <h2>填写咨询信息</h2>
+            <p class="form-subtitle">带 * 的为必填项</p>
+
+            <form (ngSubmit)="submitForm()" #contactForm="ngForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="name">姓名 *</label>
+                  <input
+                    type="text"
+                    id="name"
+                    [(ngModel)]="form.name"
+                    name="name"
+                    placeholder="请输入您的姓名"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">联系电话 *</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    [(ngModel)]="form.phone"
+                    name="phone"
+                    placeholder="请输入您的电话号码"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="email">邮箱地址 *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    [(ngModel)]="form.email"
+                    name="email"
+                    placeholder="请输入您的邮箱地址"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="company">公司名称</label>
+                  <input
+                    type="text"
+                    id="company"
+                    [(ngModel)]="form.company"
+                    name="company"
+                    placeholder="请输入公司名称（选填）"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="message">咨询内容 *</label>
+                <textarea
+                  id="message"
+                  [(ngModel)]="form.message"
+                  name="message"
+                  rows="5"
+                  placeholder="请描述您的需求或问题，例如：备案类型、模型规模、时间要求等"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <div *ngIf="submitError" class="error-message">
+                  <i class="bi bi-exclamation-circle"></i>
+                  {{ submitError }}
+                </div>
+                <div *ngIf="submitSuccess" class="success-message">
+                  <i class="bi bi-check-circle"></i>
+                  提交成功！我们会尽快与您联系。
+                </div>
+                <button
+                  type="submit"
+                  class="btn btn-primary btn-lg submit-btn"
+                  [disabled]="isSubmitting"
+                >
+                  <span *ngIf="!isSubmitting">提交咨询</span>
+                  <span *ngIf="isSubmitting" class="loading-state">
+                    <i class="bi bi-arrow-repeat spinning"></i>
+                    提交中...
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- API Test Section -->
+        <div class="col-lg-5">
+          <div class="api-test-card">
+            <div class="card-header">
+              <i class="bi bi-plug"></i>
+              <div>
+                <h3>API 连通性测试</h3>
+                <p>测试您的模型 API 是否可正常访问</p>
+              </div>
+            </div>
+
+            <div class="api-test-content">
+              <div class="form-group">
+                <label for="apiUrl">API 地址</label>
+                <input
+                  type="url"
+                  id="apiUrl"
+                  [(ngModel)]="apiUrl"
+                  placeholder="https://api.example.com/v1/chat"
+                />
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-outline-primary test-btn"
+                (click)="testApi()"
+                [disabled]="apiTestResult.status === 'testing'"
+              >
+                <i class="bi bi-lightning-charge" *ngIf="apiTestResult.status !== 'testing'"></i>
+                <i class="bi bi-arrow-repeat spinning" *ngIf="apiTestResult.status === 'testing'"></i>
+                {{ apiTestResult.status === 'testing' ? '测试中...' : '开始测试' }}
+              </button>
+
+              <div
+                class="test-result"
+                *ngIf="apiTestResult.status !== 'idle'"
+                [ngClass]="{
+                  'success': apiTestResult.status === 'success',
+                  'error': apiTestResult.status === 'error',
+                  'testing': apiTestResult.status === 'testing'
+                }"
+              >
+                <div class="result-icon">
+                  <i class="bi bi-check-circle-fill" *ngIf="apiTestResult.status === 'success'"></i>
+                  <i class="bi bi-x-circle-fill" *ngIf="apiTestResult.status === 'error'"></i>
+                  <i class="bi bi-arrow-repeat spinning" *ngIf="apiTestResult.status === 'testing'"></i>
+                </div>
+                <div class="result-content">
+                  <div class="result-message">{{ apiTestResult.message }}</div>
+                  <div class="result-time" *ngIf="apiTestResult.responseTime">
+                    响应时间: {{ apiTestResult.responseTime }}ms
+                  </div>
+                </div>
+              </div>
+
+              <div class="api-tips">
+                <h4>测试说明</h4>
+                <ul>
+                  <li>输入您的模型 API 完整地址</li>
+                  <li>系统将发送 GET 请求测试连通性</li>
+                  <li>跨域限制可能导致测试失败</li>
+                  <li>超时时间为 10 秒</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Info Card -->
+          <div class="info-card">
+            <h3>其他联系方式</h3>
+            <div class="info-list">
+              <div class="info-item">
+                <i class="bi bi-telephone"></i>
+                <div>
+                  <span class="label">咨询热线</span>
+                  <span class="value">18210202712</span>
+                  <span class="note">工作日 9:00-18:00</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <i class="bi bi-envelope"></i>
+                <div>
+                  <span class="label">商务邮箱</span>
+                  <span class="value">IntelligenceDaily&#64;163.com</span>
+                  <span class="note">24小时内回复</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <i class="bi bi-geo-alt"></i>
+                <div>
+                  <span class="label">公司地址</span>
+                  <span class="value">北京市海淀区中关村大街18号11层1127-91</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

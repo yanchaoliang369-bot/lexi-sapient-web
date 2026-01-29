@@ -1,0 +1,215 @@
+<div class="services-page">
+  <app-page-modules *ngIf="hasModules" [modules]="modules"></app-page-modules>
+  <ng-container *ngIf="!hasModules">
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="hero-backdrop">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content reveal">
+        <div class="eyebrow">核心服务</div>
+        <h1 class="page-title">服务项目</h1>
+        <p class="page-subtitle">
+          从诊断到交付，全流程陪伴式服务<br>
+          生成式 AI 备案与科技合规服务矩阵
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid Section -->
+  <section class="services-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">服务模块</div>
+        <h2 class="section-title">六大核心服务模块</h2>
+        <p class="section-subtitle">覆盖生成式 AI 备案全生命周期</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal" *ngFor="let service of services; let i = index"
+             [style.--delay]="(i * 0.1) + 's'">
+          <div class="service-icon">
+            <i [class]="'bi ' + service.icon"></i>
+          </div>
+          <h3 class="service-title">{{ service.title }}</h3>
+          <p class="service-description">{{ service.description }}</p>
+          <ul class="service-details">
+            <li *ngFor="let detail of service.details">
+              <i class="bi bi-check2"></i>
+              <span>{{ detail }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions Section -->
+  <section class="solutions-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">解决方案</div>
+        <h2 class="section-title">面向行业场景的合规路径设计</h2>
+        <p class="section-subtitle">结合行业监管特性，输出可落地的备案策略</p>
+      </div>
+      <div class="solutions-grid">
+        <div class="solution-card reveal" *ngFor="let solution of solutions; let i = index"
+             [style.--delay]="(i * 0.1) + 's'">
+          <h3 class="solution-title">{{ solution.title }}</h3>
+          <p class="solution-description">{{ solution.description }}</p>
+          <div class="solution-tags">
+            <span *ngFor="let tag of solution.tags">{{ tag }}</span>
+          </div>
+          <div class="solution-features">
+            <div class="feature" *ngFor="let feature of solution.features">
+              <i class="bi bi-arrow-right-circle"></i>
+              <span>{{ feature }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables Section -->
+  <section class="deliverables-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">交付成果</div>
+        <h2 class="section-title">清晰可落地的交付清单</h2>
+        <p class="section-subtitle">确保材料、流程与沟通形成统一闭环</p>
+      </div>
+      <div class="deliverables-grid">
+        <div class="deliverable-card reveal" *ngFor="let item of deliverables; let i = index"
+             [style.--delay]="(i * 0.1) + 's'">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engagement Section -->
+  <section class="engagement-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">合作方式</div>
+        <h2 class="section-title">灵活适配企业节奏</h2>
+        <p class="section-subtitle">根据项目阶段选择合适的协作模式</p>
+      </div>
+      <div class="engagement-grid">
+        <div class="engagement-card reveal" *ngFor="let model of engagementModels; let i = index"
+             [style.--delay]="(i * 0.1) + 's'">
+          <div class="engagement-icon">
+            <i [class]="'bi ' + model.icon"></i>
+          </div>
+          <h3>{{ model.title }}</h3>
+          <p>{{ model.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance Elements Section -->
+  <section class="elements-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">合规要素</div>
+        <h2 class="section-title">备案六大核心要素</h2>
+        <p class="section-subtitle">确保平台治理、技术安全与组织能力全面覆盖</p>
+      </div>
+      <div class="elements-grid">
+        <div class="element-card reveal" *ngFor="let item of complianceElements; let i = index"
+             [style.--delay]="(i * 0.08) + 's'">
+          <i class="bi bi-check2"></i>
+          <span>{{ item }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Materials Section -->
+  <section class="materials-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">资料清单</div>
+        <h2 class="section-title">备案核心材料一站式准备</h2>
+        <p class="section-subtitle">清晰的材料清单与填报要点，降低反复沟通成本</p>
+      </div>
+      <div class="materials-grid">
+        <div class="material-card reveal" *ngFor="let item of materialChecklist; let i = index"
+             [style.--delay]="(i * 0.08) + 's'">
+          <span class="material-index">{{ i + 1 }}</span>
+          <p>{{ item }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safety Metrics Section -->
+  <section class="metrics-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">安全评估</div>
+        <h2 class="section-title">核心量化指标</h2>
+        <p class="section-subtitle">合规评估以可验证指标确保安全能力</p>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card reveal" *ngFor="let metric of safetyMetrics; let i = index"
+             [style.--delay]="(i * 0.08) + 's'">
+          <i class="bi bi-shield-check"></i>
+          <span>{{ metric }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="process-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">备案流程</div>
+        <h2 class="section-title">五步完成生成式 AI 备案</h2>
+        <p class="section-subtitle">标准化流程与定制化策略结合，确保材料一致、风险可控、沟通高效</p>
+      </div>
+      <div class="process-timeline">
+        <div class="process-step reveal" *ngFor="let step of processSteps; let i = index"
+             [style.--delay]="(i * 0.1) + 's'">
+          <div class="step-marker">
+            <span class="step-number">{{ step.step }}</span>
+          </div>
+          <div class="step-content">
+            <div class="step-header">
+              <h3 class="step-title">{{ step.title }}</h3>
+              <span class="step-duration">{{ step.duration }}</span>
+            </div>
+            <p class="step-description">{{ step.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>开始您的合规之旅</h2>
+        <p>与法科智情一起推进合规落地，欢迎咨询备案流程、服务方案与合作模式</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" [routerLink]="['/contact']">
+            <i class="bi bi-calendar-check"></i>
+            预约咨询
+          </a>
+          <a class="btn btn-outline btn-lg" href="tel:18210202712">
+            <i class="bi bi-telephone"></i>
+            电话咨询
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </ng-container>
+</div>

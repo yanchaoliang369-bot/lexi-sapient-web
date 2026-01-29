@@ -1,0 +1,56 @@
+<div class="side-actions">
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button class="action-btn phone-btn" (click)="openPhoneModal()" title="电话咨询">
+      <i class="bi bi-telephone-fill"></i>
+      <span class="btn-label">电话咨询</span>
+    </button>
+    <button class="action-btn wechat-btn" (click)="openWechatModal()" title="微信咨询">
+      <i class="bi bi-wechat"></i>
+      <span class="btn-label">微信咨询</span>
+    </button>
+  </div>
+
+  <!-- Phone Modal -->
+  <div class="modal-overlay" *ngIf="showPhoneModal" (click)="closeModals()" [@fadeIn]>
+    <div class="modal-content phone-modal" (click)="$event.stopPropagation()" [@slideIn]>
+      <button class="modal-close" (click)="closeModals()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <div class="modal-icon">
+        <i class="bi bi-telephone-fill"></i>
+      </div>
+      <h3>电话咨询</h3>
+      <p class="modal-subtitle">工作日 9:00-18:00</p>
+      <div class="phone-number">{{ phoneNumber }}</div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" (click)="copyPhoneNumber()">
+          <i class="bi bi-clipboard"></i>
+          复制号码
+        </button>
+        <button class="btn btn-primary" (click)="callPhone()">
+          <i class="bi bi-telephone"></i>
+          立即拨打
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wechat Modal -->
+  <div class="modal-overlay" *ngIf="showWechatModal" (click)="closeModals()" [@fadeIn]>
+    <div class="modal-content wechat-modal" (click)="$event.stopPropagation()" [@slideIn]>
+      <button class="modal-close" (click)="closeModals()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <div class="modal-icon wechat">
+        <i class="bi bi-wechat"></i>
+      </div>
+      <h3>微信咨询</h3>
+      <p class="modal-subtitle">扫描二维码添加客服微信</p>
+      <div class="qrcode-wrapper">
+        <img src="assets/images/wechat-qr.png" alt="微信二维码" />
+      </div>
+      <p class="qrcode-tip">长按或扫描二维码添加</p>
+    </div>
+  </div>
+</div>

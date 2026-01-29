@@ -1,0 +1,81 @@
+<section
+  class="home-section"
+  *ngFor="let section of sections"
+  [attr.id]="section.id"
+>
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow" *ngIf="section.id">{{ section.id }}</div>
+        <h2>{{ section.title }}</h2>
+        <p class="desc" *ngIf="section.description">{{ section.description }}</p>
+      </div>
+      <a *ngIf="section.moreLink" class="more" [href]="section.moreLink.href">
+        {{ section.moreLink.label }} <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div [ngSwitch]="section.type">
+      <!-- Grid -->
+      <div *ngSwitchCase="'grid'" class="grid" [style.--cols]="section.layout?.columns || 3">
+        <div class="card" *ngFor="let item of section.items">
+          <div class="icon" *ngIf="item.icon"><i [class]="'bi ' + item.icon"></i></div>
+          <div class="title">{{ item.title }}</div>
+          <div class="text" *ngIf="item.description">{{ item.description }}</div>
+        </div>
+      </div>
+
+      <!-- Split -->
+      <div *ngSwitchCase="'split'" class="split" [class.reversed]="section.layout?.reversed">
+        <div class="split-left">
+          <div class="eyebrow" *ngIf="section.items[0]?.eyebrow">{{ section.items[0].eyebrow }}</div>
+          <h3>{{ section.items[0]?.title }}</h3>
+          <div class="text" *ngFor="let paragraph of section.items[0]?.body">{{ paragraph }}</div>
+          <div class="chips">
+            <span *ngFor="let bullet of section.items[0]?.bullets">{{ bullet }}</span>
+          </div>
+        </div>
+        <div class="split-right panel">
+          <div class="panel-title">{{ section.items[1]?.panelTitle }}</div>
+          <ul>
+            <li *ngFor="let bullet of section.items[1]?.bullets">{{ bullet }}</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div *ngSwitchCase="'tabs'" class="tabs">
+        <div class="tab-list">
+          <button
+            *ngFor="let tab of section.items; let i = index"
+            [class.active]="activeTab(section) === i"
+            (click)="setTab(section, i)"
+          >
+            {{ tab.label }}
+          </button>
+        </div>
+        <div class="tab-content">
+          <div class="pill" *ngFor="let item of section.items[activeTab(section)]?.items">{{ item }}</div>
+        </div>
+      </div>
+
+      <!-- Logo wall -->
+      <div *ngSwitchCase="'logo-wall'" class="logo-wall">
+        <div class="logo-card" *ngFor="let item of section.items">
+          <span>{{ item.label }}</span>
+        </div>
+      </div>
+
+      <!-- List -->
+      <div *ngSwitchCase="'list'" class="list">
+        <a class="list-item" *ngFor="let item of section.items" [href]="item.href">
+          <div class="title">
+            {{ item.title }}
+            <span class="badge" *ngIf="item.badge">{{ item.badge }}</span>
+          </div>
+          <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

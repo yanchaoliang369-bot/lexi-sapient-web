@@ -1,0 +1,77 @@
+<div class="chat-widget">
+  <!-- Chat Button -->
+  <button class="chat-button" (click)="toggleChat()" [@fadeIn]>
+    <i class="bi bi-chat-dots" *ngIf="!isOpen"></i>
+    <i class="bi bi-x-lg" *ngIf="isOpen"></i>
+  </button>
+
+  <!-- Chat Window -->
+  <div class="chat-window" [@slideUp] [@.disabled]="!isOpen" [class.open]="isOpen">
+    <div class="chat-header">
+      <div class="chat-header-content">
+        <div class="chat-avatar">
+          <i class="bi bi-robot"></i>
+        </div>
+        <div class="chat-header-text">
+          <h4>法科智情客服</h4>
+          <span class="chat-status">在线 · Lexi Sapient</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-messages" #messageContainer>
+      <div
+        *ngFor="let message of messages"
+        class="message"
+        [ngClass]="message.sender"
+        [@fadeIn]
+      >
+        <div class="message-bubble">
+          <p>{{ message.text }}</p>
+          <span class="message-time">
+            {{ message.timestamp | date: 'HH:mm' }}
+          </span>
+        </div>
+      </div>
+      <div *ngIf="isLoading" class="message bot" [@fadeIn]>
+        <div class="message-bubble">
+          <div class="typing-indicator">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Questions -->
+    <div class="quick-questions" *ngIf="messages.length <= 2">
+      <div class="quick-question-label">常见问题：</div>
+      <div class="quick-question-buttons">
+        <button
+          *ngFor="let question of getQuickQuestions()"
+          class="quick-question-btn"
+          (click)="selectQuickQuestion(question)"
+        >
+          {{ question }}
+        </button>
+      </div>
+    </div>
+
+    <div class="chat-input-container">
+      <div class="chat-input-wrapper">
+        <input
+          type="text"
+          class="chat-input"
+          [(ngModel)]="userMessage"
+          (keypress)="onKeyPress($event)"
+          placeholder="输入您的问题..."
+          #messageInput
+        />
+        <button class="chat-send-btn" (click)="sendMessage()" [disabled]="!userMessage.trim()">
+          <i class="bi bi-send"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

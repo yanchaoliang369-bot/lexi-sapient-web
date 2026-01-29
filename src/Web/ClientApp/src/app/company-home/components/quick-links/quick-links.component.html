@@ -1,0 +1,14 @@
+<section class="quick-links">
+  <div class="container">
+    <div class="grid">
+      <a class="card" *ngFor="let link of links" [href]="link.href">
+        <div class="icon" *ngIf="link.icon"><i [class]="'bi ' + link.icon"></i></div>
+        <div class="content">
+          <div class="title">{{ link.title }}</div>
+          <div class="desc">{{ link.description }}</div>
+        </div>
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>

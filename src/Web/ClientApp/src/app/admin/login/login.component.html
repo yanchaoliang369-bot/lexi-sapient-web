@@ -1,0 +1,77 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">
+        <i class="bi bi-shield-lock"></i>
+      </div>
+      <h1>管理后台登录</h1>
+      <p>法科智情内容管理系统</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="email">邮箱地址</label>
+        <div class="input-wrapper">
+          <i class="bi bi-envelope input-icon"></i>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            placeholder="请输入邮箱地址"
+            [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+          />
+        </div>
+        <div class="error-message" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          <span *ngIf="loginForm.get('email')?.errors?.['required']">请输入邮箱地址</span>
+          <span *ngIf="loginForm.get('email')?.errors?.['email']">请输入有效的邮箱地址</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">密码</label>
+        <div class="input-wrapper">
+          <i class="bi bi-lock input-icon"></i>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            placeholder="请输入密码"
+            [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+          />
+        </div>
+        <div class="error-message" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          <span *ngIf="loginForm.get('password')?.errors?.['required']">请输入密码</span>
+          <span *ngIf="loginForm.get('password')?.errors?.['minlength']">密码至少6位</span>
+        </div>
+      </div>
+
+      <div class="error-message server-error" *ngIf="errorMessage">
+        <i class="bi bi-exclamation-circle"></i>
+        {{ errorMessage }}
+      </div>
+
+      <button
+        type="submit"
+        class="login-button"
+        [disabled]="loginForm.invalid || isLoading"
+        [class.loading]="isLoading"
+      >
+        <span *ngIf="!isLoading">登录</span>
+        <span *ngIf="isLoading">
+          <i class="bi bi-arrow-repeat spin"></i>
+          登录中...
+        </span>
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p>© 2025 法科智情 Lexi Sapient. All rights reserved.</p>
+    </div>
+  </div>
+
+  <div class="login-background">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+</div>

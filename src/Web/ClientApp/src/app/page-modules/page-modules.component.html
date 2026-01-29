@@ -1,0 +1,56 @@
+<div class="modules-wrapper">
+  <section class="module" *ngFor="let module of modules">
+    <div class="module-inner">
+      <ng-container [ngSwitch]="module.moduleType">
+        <div *ngSwitchCase="'hero'" class="module-hero">
+          <div class="eyebrow">{{ module.subtitle }}</div>
+          <h1>{{ module.title }}</h1>
+          <p>{{ module.body }}</p>
+        </div>
+
+        <div *ngSwitchCase="'text'" class="module-text">
+          <h2>{{ module.title }}</h2>
+          <p>{{ module.body }}</p>
+        </div>
+
+        <div *ngSwitchCase="'list'" class="module-list">
+          <h2>{{ module.title }}</h2>
+          <p>{{ module.subtitle }}</p>
+          <ul>
+            <li *ngFor="let item of parseItems(module)">{{ item }}</li>
+          </ul>
+        </div>
+
+        <div *ngSwitchCase="'metrics'" class="module-metrics">
+          <h2>{{ module.title }}</h2>
+          <div class="metric-grid">
+            <div class="metric" *ngFor="let item of parseItems(module)">{{ item }}</div>
+          </div>
+        </div>
+
+        <div *ngSwitchCase="'cards'" class="module-cards">
+          <h2>{{ module.title }}</h2>
+          <div class="cards-grid">
+            <div class="card" *ngFor="let item of parseItems(module)">{{ item }}</div>
+          </div>
+        </div>
+
+        <div *ngSwitchCase="'image'" class="module-image">
+          <h2>{{ module.title }}</h2>
+          <img *ngIf="module.mediaUrl" [src]="module.mediaUrl" [alt]="module.title" />
+          <p>{{ module.body }}</p>
+        </div>
+
+        <div *ngSwitchCase="'cta'" class="module-cta">
+          <h2>{{ module.title }}</h2>
+          <p>{{ module.body }}</p>
+        </div>
+
+        <div *ngSwitchDefault class="module-text">
+          <h2>{{ module.title }}</h2>
+          <p>{{ module.body }}</p>
+        </div>
+      </ng-container>
+    </div>
+  </section>
+</div>

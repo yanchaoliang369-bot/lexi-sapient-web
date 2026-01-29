@@ -1,0 +1,214 @@
+<header class="global-header" [class.is-sticky]="isSticky">
+  <div class="header-inner">
+    <a class="brand" [routerLink]="config.brand.href || '/'" (click)="closeMobile()">
+      <img *ngIf="config.brand.logo" [src]="config.brand.logo" [alt]="config.brand.nameCn" class="brand-logo" />
+      <div class="brand-text">
+        <div class="brand-cn">{{ config.brand.nameCn }}</div>
+        <div class="brand-en" *ngIf="config.brand.nameEn">{{ config.brand.nameEn }}</div>
+        <div class="brand-tagline" *ngIf="config.brand.tagline">{{ config.brand.tagline }}</div>
+      </div>
+    </a>
+
+    <nav class="nav-desktop">
+      <ul class="nav-list">
+        <li
+          class="nav-item"
+          *ngFor="let item of config.nav; let i = index"
+          (mouseenter)="setHover(i)"
+          (mouseleave)="setHover(null)"
+          [class.is-more]="item.isMore"
+        >
+          <a
+            class="nav-link"
+            *ngIf="item.href && !isExternal(item.href)"
+            [routerLink]="item.href"
+            (click)="closeMobile()"
+          >
+            {{ item.label }}
+          </a>
+          <a
+            class="nav-link"
+            *ngIf="item.href && isExternal(item.href)"
+            [href]="item.href"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ item.label }}
+          </a>
+          <span class="nav-link" *ngIf="!item.href">{{ item.label }}</span>
+
+          <div class="dropdown" *ngIf="item.children?.length && activeHoverIndex === i">
+            <ng-container *ngFor="let child of item.children">
+              <a
+                class="dropdown-item"
+                *ngIf="!isExternal(child.href)"
+                [routerLink]="child.href"
+                (click)="closeMobile()"
+              >
+                <div class="dropdown-title">
+                  <span>{{ child.label }}</span>
+                  <span class="badge" *ngIf="child.tag">{{ child.tag }}</span>
+                </div>
+                <div class="dropdown-desc" *ngIf="child.description">{{ child.description }}</div>
+              </a>
+              <a
+                class="dropdown-item"
+                *ngIf="isExternal(child.href)"
+                [href]="child.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                (click)="closeMobile()"
+              >
+                <div class="dropdown-title">
+                  <span>{{ child.label }}</span>
+                  <span class="badge" *ngIf="child.tag">{{ child.tag }}</span>
+                </div>
+                <div class="dropdown-desc" *ngIf="child.description">{{ child.description }}</div>
+              </a>
+            </ng-container>
+          </div>
+
+          <div class="mega" *ngIf="item.mega?.length && activeHoverIndex === i">
+            <div class="mega-group" *ngFor="let group of item.mega">
+              <div class="mega-title" *ngIf="group.title">{{ group.title }}</div>
+              <ng-container *ngFor="let child of group.items">
+                <a
+                  class="mega-item"
+                  *ngIf="!isExternal(child.href)"
+                  [routerLink]="child.href"
+                  (click)="closeMobile()"
+                >
+                  <span class="label">{{ child.label }}</span>
+                  <span class="tag" *ngIf="child.tag">{{ child.tag }}</span>
+                  <small *ngIf="child.description">{{ child.description }}</small>
+                </a>
+                <a
+                  class="mega-item"
+                  *ngIf="isExternal(child.href)"
+                  [href]="child.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  (click)="closeMobile()"
+                >
+                  <span class="label">{{ child.label }}</span>
+                  <span class="tag" *ngIf="child.tag">{{ child.tag }}</span>
+                  <small *ngIf="child.description">{{ child.description }}</small>
+                </a>
+              </ng-container>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <ng-container *ngFor="let action of config.actions">
+        <a
+          *ngIf="action.href && !isExternal(action.href)"
+          class="action-btn"
+          [routerLink]="action.href"
+          (click)="closeMobile()"
+        >
+          <i *ngIf="action.icon" [class]="'bi ' + action.icon"></i>
+        </a>
+        <a
+          *ngIf="action.href && isExternal(action.href)"
+          class="action-btn"
+          [href]="action.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          (click)="closeMobile()"
+        >
+          <i *ngIf="action.icon" [class]="'bi ' + action.icon"></i>
+        </a>
+      </ng-container>
+      <button class="hamburger" type="button" (click)="toggleMobile()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" [class.open]="mobileOpen">
+    <div class="mobile-header">
+      <div class="brand-mini">{{ config.brand.nameCn }}</div>
+      <button class="close" (click)="closeMobile()"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="mobile-nav">
+      <div class="mobile-item" *ngFor="let item of config.nav">
+        <div class="mobile-link" (click)="item.children || item.mega ? toggleMobileGroup(item) : closeMobile()">
+          <span>{{ item.label }}</span>
+          <i class="bi" [ngClass]="(item.children || item.mega) ? (mobileExpanded[item.label] ? 'bi-chevron-up' : 'bi-chevron-down') : 'bi-chevron-right'"></i>
+        </div>
+        <div class="mobile-children" *ngIf="(item.children || item.mega) && mobileExpanded[item.label]">
+          <ng-container *ngFor="let child of item.children">
+            <a
+              class="mobile-child"
+              *ngIf="!isExternal(child.href)"
+              [routerLink]="child.href"
+              (click)="closeMobile()"
+            >
+              {{ child.label }}
+            </a>
+            <a
+              class="mobile-child"
+              *ngIf="isExternal(child.href)"
+              [href]="child.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              (click)="closeMobile()"
+            >
+              {{ child.label }}
+            </a>
+          </ng-container>
+          <div class="mobile-mega-group" *ngFor="let group of item.mega">
+            <div class="mega-title" *ngIf="group.title">{{ group.title }}</div>
+            <ng-container *ngFor="let child of group.items">
+              <a
+                class="mobile-child"
+                *ngIf="!isExternal(child.href)"
+                [routerLink]="child.href"
+                (click)="closeMobile()"
+              >
+                {{ child.label }}
+              </a>
+              <a
+                class="mobile-child"
+                *ngIf="isExternal(child.href)"
+                [href]="child.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                (click)="closeMobile()"
+              >
+                {{ child.label }}
+              </a>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-actions">
+      <ng-container *ngFor="let action of config.actions">
+        <a
+          *ngIf="action.href && !isExternal(action.href)"
+          class="mobile-action"
+          [routerLink]="action.href"
+          (click)="closeMobile()"
+        >
+          <i *ngIf="action.icon" [class]="'bi ' + action.icon"></i>
+          <span>{{ action.label }}</span>
+        </a>
+        <a
+          *ngIf="action.href && isExternal(action.href)"
+          class="mobile-action"
+          [href]="action.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          (click)="closeMobile()"
+        >
+          <i *ngIf="action.icon" [class]="'bi ' + action.icon"></i>
+          <span>{{ action.label }}</span>
+        </a>
+      </ng-container>
+    </div>
+  </div>
+</header>

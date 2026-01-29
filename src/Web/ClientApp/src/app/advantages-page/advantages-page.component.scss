@@ -1,0 +1,590 @@
+// Variables
+$primary: #1e3a5f;
+$accent: #3b82f6;
+$accent-light: #60a5fa;
+$text-dark: #1e293b;
+$text-muted: #6b7280;
+$bg-light: #f6f5f2;
+$bg-section: #efede8;
+$border-color: #e5e7eb;
+$white: #fff;
+$success: #10b981;
+
+// Reveal animation
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--delay, 0s);
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.advantages-page {
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+// Page Hero
+.page-hero {
+  position: relative;
+  padding: 80px 0 100px;
+  background: linear-gradient(135deg, $primary 0%, darken($primary, 10%) 100%);
+  color: $white;
+  overflow: hidden;
+
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+
+    &.orb-1 {
+      width: 400px;
+      height: 400px;
+      background: $accent;
+      top: -100px;
+      right: -100px;
+    }
+
+    &.orb-2 {
+      width: 300px;
+      height: 300px;
+      background: $accent-light;
+      bottom: -50px;
+      left: 10%;
+    }
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba($white, 0.8);
+    margin-bottom: 1rem;
+  }
+
+  .page-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+  }
+
+  .page-subtitle {
+    font-size: 1.25rem;
+    color: rgba($white, 0.9);
+    line-height: 1.8;
+  }
+}
+
+// Section styles
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $accent;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.125rem;
+    color: $text-muted;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+// Stats Section
+.stats-section {
+  padding: 60px 0;
+  background: $white;
+  margin-top: -60px;
+  position: relative;
+  z-index: 10;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: $white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  padding: 3rem;
+}
+
+.stat-card {
+  text-align: center;
+
+  .stat-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: $accent;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.9375rem;
+    color: $text-muted;
+    font-weight: 500;
+  }
+}
+
+// Advantages Section
+.advantages-section {
+  padding: 100px 0;
+  background: $bg-section;
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.advantage-card {
+  background: $white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  &:hover {
+    transform: scale(1.02) translateY(-2px);
+    box-shadow: 0 20px 40px rgba(30, 58, 95, 0.12);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .advantage-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, $accent 0%, $accent-light 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+
+    i {
+      font-size: 1.75rem;
+      color: $white;
+    }
+  }
+
+  .advantage-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 0.75rem;
+  }
+
+  .advantage-description {
+    font-size: 1rem;
+    color: $text-muted;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .advantage-details {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      font-size: 0.9375rem;
+      color: $text-dark;
+
+      i {
+        color: $success;
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+// Team Section
+.team-section {
+  padding: 100px 0;
+  background: $white;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.team-card {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: $bg-light;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    background: $white;
+  }
+
+  .team-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, $primary 0%, darken($primary, 10%) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+
+    i {
+      font-size: 2rem;
+      color: $white;
+    }
+  }
+
+  .team-role {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 0.75rem;
+  }
+
+  .team-description {
+    font-size: 0.9375rem;
+    color: $text-muted;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+// Certifications Section
+.certifications-section {
+  padding: 80px 0;
+  background: $bg-section;
+}
+
+.certifications-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.certification-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: $white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  i {
+    font-size: 1.5rem;
+    color: $accent;
+  }
+
+  span {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $text-dark;
+  }
+}
+
+// Why Section
+.why-section {
+  padding: 100px 0;
+  background: $white;
+}
+
+.why-text {
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $accent;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 2rem;
+  }
+}
+
+.promise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.promise-item {
+  display: flex;
+  gap: 1.25rem;
+
+  .promise-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: rgba($accent, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    i {
+      font-size: 1.25rem;
+      color: $accent;
+    }
+  }
+
+  .promise-content {
+    h4 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      font-size: 0.9375rem;
+      color: $text-muted;
+      line-height: 1.6;
+      margin: 0;
+    }
+  }
+}
+
+.why-visual {
+  .visual-card {
+    background: linear-gradient(135deg, $primary 0%, darken($primary, 10%) 100%);
+    border-radius: 24px;
+    padding: 2.5rem;
+    color: $white;
+  }
+
+  .visual-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba($white, 0.2);
+
+    i {
+      font-size: 1.5rem;
+    }
+
+    span {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+  }
+
+  .visual-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .visual-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .value {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .label {
+      font-size: 0.9375rem;
+      color: rgba($white, 0.8);
+    }
+  }
+}
+
+// CTA Section
+.cta-section {
+  padding: 100px 0;
+  background: linear-gradient(135deg, $accent 0%, $accent-light 100%);
+}
+
+.cta-card {
+  text-align: center;
+  color: $white;
+
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.125rem;
+    color: rgba($white, 0.9);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+    &.btn-primary {
+      background: $white;
+      color: $accent;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    &.btn-outline {
+      background: transparent;
+      color: $white;
+      border: 2px solid rgba($white, 0.5);
+
+      &:hover {
+        background: rgba($white, 0.1);
+        border-color: $white;
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 992px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 60px 0 80px;
+  }
+
+  .stats-section {
+    margin-top: -40px;
+  }
+
+  .stats-grid {
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+
+  .stat-card .stat-value {
+    font-size: 2rem;
+  }
+
+  .advantages-section,
+  .team-section,
+  .why-section,
+  .cta-section {
+    padding: 60px 0;
+  }
+
+  .certifications-section {
+    padding: 60px 0;
+  }
+
+  .advantages-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-visual {
+    margin-top: 2rem;
+  }
+
+  .cta-card .cta-actions {
+    flex-direction: column;
+    align-items: center;
+
+    .btn {
+      width: 100%;
+      max-width: 280px;
+      justify-content: center;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .certification-item {
+    width: 100%;
+    justify-content: center;
+  }
+}
