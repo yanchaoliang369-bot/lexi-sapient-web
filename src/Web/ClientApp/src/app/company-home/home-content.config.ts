@@ -1,4 +1,4 @@
-export type SectionLayoutType = 'grid' | 'split' | 'tabs' | 'logo-wall' | 'list' | 'resource-links' | 'carousel';
+export type SectionLayoutType = 'grid' | 'split' | 'tabs' | 'logo-wall' | 'list' | 'resource-links' | 'carousel' | 'feature-cards';
 
 export interface LinkItem {
   label: string;
@@ -49,10 +49,12 @@ export interface HeaderConfig {
 
 export interface HeroSlide {
   eyebrow?: string;
+  badges?: string[];
   title: string;
   subtitle?: string;
   description?: string;
   cta?: LinkItem;
+  ctaSecondary?: LinkItem;
   visual?: {
     image?: string;
     alt?: string;
@@ -172,6 +174,7 @@ export const homeContent: HomeContentConfig = {
       },
       { label: '关于我们', href: '/about' },
       { label: '联系我们', href: '/contact' },
+      { label: '管理后台', href: '/admin' },
       {
         label: '更多',
         isMore: true,
@@ -194,11 +197,12 @@ export const homeContent: HomeContentConfig = {
     showDots: true,
     slides: [
       {
-        eyebrow: '生成式AI备案',
-        title: '法科智情 · 生成式人工智能备案与科技合规智库',
-        subtitle: '合规为底座，交付新质生产力',
-        description: '专注模型备案全链路服务，覆盖诊断、材料、申报与合规运营。',
-        cta: { label: '了解详情', href: '/contact' },
+        badges: ['生成式AI备案', '科技合规智库', '全流程交付'],
+        title: '法科智情',
+        subtitle: 'Lexi Sapient · 生成式人工智能备案与科技合规智库',
+        description: '我们专注于生成式人工智能模型备案与深度科技合规，帮助企业以合规为底座安全落地AI能力，在创新与监管之间构建可信、可持续的增长路径。',
+        cta: { label: '查看服务', href: '/services' },
+        ctaSecondary: { label: '预约咨询', href: '/contact' },
         visual: { bgClass: 'visual-1' }
       },
       {
@@ -211,12 +215,35 @@ export const homeContent: HomeContentConfig = {
     ]
   },
   quickLinks: [
-    { title: '模型备案全流程', description: '诊断-材料-申报-答复', href: '/services', icon: 'bi-clipboard2-check' },
-    { title: '蓝皮书', description: '生成式AI服务备案指南', href: 'https://mp.weixin.qq.com/s/9S4hW1HDUmuAkOrRuhVgIg', icon: 'bi-book' },
-    { title: '行业方案', description: '金融/医疗/教育/政务', href: '/services', icon: 'bi-diagram-3' },
-    { title: '预约咨询', description: '快速响应备案需求', href: '/contact', icon: 'bi-chat-dots' }
+    { title: '6', description: '服务模块', href: '/services', icon: 'bi-grid-3x3-gap' },
+    { title: '5', description: '备案阶段', href: '/services', icon: 'bi-clipboard2-check' },
+    { title: '3', description: '合规把关', href: '/services', icon: 'bi-shield-check' }
   ],
   sections: [
+    {
+      id: 'feature-cards',
+      title: '',
+      type: 'feature-cards',
+      items: [
+        {
+          title: '备案全流程',
+          bullets: [
+            '场景诊断与合规路径设计',
+            '材料准备与风险核验',
+            '申报提交与沟通答复'
+          ]
+        },
+        {
+          title: '合规交付体系',
+          description: '三道把关：法律审查、技术评估、数据安全。',
+          tags: ['模型卡', '数据卡', '内容安全']
+        },
+        {
+          title: '持续合规运营',
+          description: '备案完成后，提供版本迭代与持续监管策略支持。'
+        }
+      ]
+    },
     {
       id: 'services',
       title: '核心服务',
@@ -273,20 +300,6 @@ export const homeContent: HomeContentConfig = {
           label: '应用类型',
           items: ['企业级生成式AI平台', '垂直行业智能应用', '内容与知识服务平台']
         }
-      ]
-    },
-    {
-      id: 'partners',
-      title: '合作伙伴',
-      description: '生态伙伴与合作机构',
-      type: 'logo-wall',
-      items: [
-        { label: 'Partner A' },
-        { label: 'Partner B' },
-        { label: 'Partner C' },
-        { label: 'Partner D' },
-        { label: 'Partner E' },
-        { label: 'Partner F' }
       ]
     },
     {
@@ -354,3 +367,5 @@ export const homeContent: HomeContentConfig = {
     }
   }
 };
+
+export const sharedHeaderConfig = homeContent.header;

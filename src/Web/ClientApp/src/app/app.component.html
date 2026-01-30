@@ -1,8 +1,7 @@
 <body>
-  <app-nav-menu *ngIf="!isAdminRoute"></app-nav-menu>
-  <main style="padding-top: 0;">
+  <app-global-header *ngIf="!isAdminRoute" [config]="headerConfig"></app-global-header>
+  <main class="main-content">
     <router-outlet></router-outlet>
   </main>
-  <!-- Side actions removed for premium layout -->
   <app-chat-widget></app-chat-widget>
 </body>

@@ -31,22 +31,22 @@
 
 ### 方式一：使用启动脚本（推荐）
 ```bash
-cd /var/www/myweb
+cd /path/to/lexi-sapient-web
 ./start.sh
 ```
 
 ### 方式二：手动启动
 ```bash
-cd /var/www/myweb/src/Web
+cd /path/to/lexi-sapient-web/src/Web
 export ASPNETCORE_ENVIRONMENT=Production
 dotnet run
 ```
 
 ## 📍 访问地址
 
-- **前端网站**: http://8.141.95.103:3000
-- **后台登录**: http://8.141.95.103:3000/admin/login
-- **API文档**: http://8.141.95.103:3000/api
+- **前端网站**: http://本机IP:3000
+- **后台登录**: http://本机IP:3000/admin/login
+- **API文档**: http://本机IP:3000/api
 
 ## 🔐 后台登录信息
 
@@ -62,7 +62,7 @@ dotnet run
 - [ ] 检查响应式设计（移动端显示）
 
 ### 后台测试
-- [ ] 直接访问 http://8.141.95.103:3000/admin，应自动跳转到登录页
+- [ ] 直接访问 http://本机IP:3000/admin，应自动跳转到登录页
 - [ ] 使用账号密码登录，应能成功进入后台
 - [ ] 检查后台菜单，确认没有"聊天配置"选项
 - [ ] 测试页面内容管理功能

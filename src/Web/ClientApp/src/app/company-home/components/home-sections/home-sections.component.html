@@ -4,10 +4,10 @@
   [attr.id]="section.id"
 >
   <div class="container">
-    <div class="section-header">
+    <div class="section-header" *ngIf="section.title || section.moreLink">
       <div>
         <div class="eyebrow" *ngIf="section.id">{{ section.id }}</div>
-        <h2>{{ section.title }}</h2>
+        <h2 *ngIf="section.title">{{ section.title }}</h2>
         <p class="desc" *ngIf="section.description">{{ section.description }}</p>
       </div>
       <a *ngIf="section.moreLink" class="more" [href]="section.moreLink.href">
@@ -59,6 +59,20 @@
         </div>
       </div>
 
+      <!-- Feature cards (title + bullets / description + tags) -->
+      <div *ngSwitchCase="'feature-cards'" class="feature-cards" [style.--cols]="section.items?.length || 3">
+        <div class="feature-card" *ngFor="let item of section.items">
+          <h3 class="feature-card-title">{{ item.title }}</h3>
+          <p class="feature-card-desc" *ngIf="item.description">{{ item.description }}</p>
+          <ul class="feature-card-bullets" *ngIf="item.bullets?.length">
+            <li *ngFor="let bullet of item.bullets">{{ bullet }}</li>
+          </ul>
+          <div class="feature-card-tags" *ngIf="item.tags?.length">
+            <span *ngFor="let tag of item.tags">{{ tag }}</span>
+          </div>
+        </div>
+      </div>
+
       <!-- Logo wall -->
       <div *ngSwitchCase="'logo-wall'" class="logo-wall">
         <div class="logo-card" *ngFor="let item of section.items">
@@ -68,7 +82,7 @@
 
       <!-- List -->
       <div *ngSwitchCase="'list'" class="list">
-        <a class="list-item" *ngFor="let item of section.items" [href]="item.href">
+        <a class="list-item" *ngFor="let item of section.items" [href]="item.href" [attr.target]="item.external ? '_blank' : null" [attr.rel]="item.external ? 'noopener noreferrer' : null">
           <div class="title">
             {{ item.title }}
             <span class="badge" *ngIf="item.badge">{{ item.badge }}</span>
